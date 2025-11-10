@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Tracking DO</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <div id="trackingApp">
+        <header>
+            <div class="header-content">
+                <div class="header-left">
+                    <img src="css/LOGO-WHITE.png" alt="Logo UT" class="ut-logo">
+                    <h1>Halaman Tracking Delivery Order (DO)</h1>
+                </div>
+                <a href="index.html" class="back-to-home">← Kembali ke Beranda</a>
+            </div>
+        </header>
+        
+        <main>
+            <section class="form-container">
+                <h2>Tambah Delivery Order Baru</h2>
+                
+                <form class="form-tambah-do" @submit.prevent="tambahDo">
+                    
+                    <label for="no_do">Nomor DO:</label>
+                    <input type="text" id="no_do" :value="nomorDoBaru" readonly>
+
+                    <label for="nim">NIM:</label>
+                    <input type="text" id="nim" v-model="formBaru.nim" placeholder="Masukkan NIM">
+                    <span v-if="errorNim" class="error-validasi">{{ errorNim }}</span>
+
+                    <label for="nama">Nama:</label>
+                    <input type="text" id="nama" v-model="formBaru.nama" placeholder="Masukkan Nama">
+
+                    <label for="ekspedisi">Ekspedisi:</label>
+                    <select id="ekspedisi" v-model="formBaru.ekspedisi">
+                        <option v-for="eks in ekspedisiList" :value="eks.kode">
+                            {{ eks.nama }}
+                        </option>
+                    </select>
+
+                    <label for="paket">Paket Bahan Ajar:</label>
+                    <select id="paket" v-model="paketTerpilih">
+                        <option :value="null" disabled>Pilih Paket</option>
+                        <option v-for="pkg in paketList" :value="pkg">
+                            {{ pkg.kode }} - {{ pkg.nama }}
+                        </option>
+                    </select>
+
+                    <div v-if="paketTerpilih" class="detail-paket">
+                        <strong>Detail Isi Paket:</strong>
+                        <ul>
+                            <li v-for="judulMK in detailIsiPaketTerpilih">
+                                {{ judulMK }}
+                            </li>
+                        </ul>
+                    </div>
+
+                    <label for="tgl_kirim">Tanggal Kirim:</label>
+                    <input type="date" id="tgl_kirim" v-model="formBaru.tanggalKirim">
+
+                    <label for="total_harga">Total Harga:</label>
+                    <input type="text" :value="totalHargaBaru | formatRupiah" readonly>
+                    
+                    <button type="submit">Tambah DO</button>
+                </form>
+            </section>
+
+            <section class="list-container">
+                <h2>Daftar Tracking DO</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No. DO</th>
+                            <th>NIM</th>
+                            <th>Nama</th>
+                            <th>Ekspedisi</th>
+                            <th>Paket</th>
+                            <th>Tgl. Kirim</th>
+                            <th>Total Harga</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="doItem in daftarDo" :key="doItem.nomorDo">
+                            <td>{{ doItem.nomorDo }}</td>
+                            <td>{{ doItem.nim }}</td>
+                            <td>{{ doItem.nama }}</td>
+                            <td>{{ doItem.ekspedisi }}</td>
+                            <td>{{ doItem.paket.nama }}</td> <td>{{ doItem.tanggalKirim }}</td>
+                            <td>Rp {{ doItem.totalHarga }}</td>
+                            <td>{{ doItem.status }}</td>
+                        </tr>
+                        <tr v-if="daftarDo.length === 0">
+                            <td colspan="8" style="text-align: center;">Belum ada data DO.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    
+    <script src="js/tracking-app.js"></script>
+</body>
+</html>
