@@ -83,9 +83,13 @@
                         </select>
                         
                         <input v-model="formBaru.lokasiRak" placeholder="Lokasi Rak">
-                        <input v-model.number="formBaru.harga" type="number" placeholder="Harga">
-                        <input v-model.number="formBaru.qty" type="number" placeholder="Jumlah Stok (Qty)">
-                        <input v-model.number="formBaru.safety" type="number" placeholder="Safety Stok">
+                        <input 
+                            v-model="formBaru.hargaInput" 
+                            type="text" 
+                            placeholder="Harga (contoh: 10.000)" 
+                            @input="formatHargaInputBaru">
+                        <input v-model.number="formBaru.qty" type="number" placeholder="Jumlah Stok Saat Ini (Qty)" value="0">
+                        <input v-model.number="formBaru.safety" type="number" placeholder="Stok Aman Minimum (Safety)" value="0">
                         <input v-model="formBaru.catatanHTML" placeholder="Catatan (bisa HTML)">
                     </div>
                     <br>
@@ -113,9 +117,13 @@
                         </select>
                         
                         <input v-model="formEdit.lokasiRak" placeholder="Lokasi Rak">
-                        <input v-model.number="formEdit.harga" type="number" placeholder="Harga">
-                        <input v-model.number="formEdit.qty" type="number" placeholder="Jumlah Stok (Qty)">
-                        <input v-model.number="formEdit.safety" type="number" placeholder="Safety Stok">
+                        <input 
+                            v-model="formEdit.hargaInput" 
+                            type="text" 
+                            placeholder="Harga (contoh: 10.000)" 
+                            @input="formatHargaInput">
+                        <input v-model.number="formEdit.qty" type="number" placeholder="Jumlah Stok Saat Ini (Qty)">
+                        <input v-model.number="formEdit.safety" type="number" placeholder="Stok Aman Minimum (Safety)">
                         <input v-model="formEdit.catatanHTML" placeholder="Catatan (bisa HTML)">
                     </div>
                     <br>
